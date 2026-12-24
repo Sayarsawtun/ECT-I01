@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 01 · Electrical Circuit Theory I · Class Teaching</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: #f4f7fc;
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #1e2b3c;
+      padding: 24px;
+    }
+    .app-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 28px;
+      box-shadow: 0 20px 40px rgba(0, 20, 40, 0.12);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    /* header */
+    .header {
+      background: linear-gradient(135deg, #0b2b4f, #123f66);
+      padding: 22px 32px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .title-section h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+    }
+    .title-section .sub {
+      font-size: 1rem;
+      opacity: 0.85;
+      margin-top: 6px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: #1f6390;
+      border-radius: 40px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .lang-toggle {
+      background: rgba(255,255,255,0.15);
+      border-radius: 40px;
+      padding: 6px;
+      display: flex;
+      gap: 4px;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: white;
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .lang-btn.active {
+      background: white;
+      color: #0b2b4f;
+    }
+    /* main navigation tabs */
+    .tabs {
+      display: flex;
+      padding: 0 24px;
+      background: #f0f5fb;
+      border-bottom: 1px solid #d9e3ed;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 14px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #4a627a;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn i {
+      font-size: 1rem;
+    }
+    .tab-btn.active {
+      color: #0b2b4f;
+      border-bottom-color: #0b2b4f;
+      background: white;
+    }
+    /* content area */
+    .content-pane {
+      padding: 28px 32px;
+      display: block;
+    }
+    .pane {
+      display: none;
+    }
+    .pane.active {
+      display: block;
+    }
+    /* cards and grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+      border: 1px solid #e6edf5;
+    }
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+      color: #0b2b4f;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .formula-box {
+      background: #f7faff;
+      border-left: 4px solid #1f6390;
+      padding: 16px 18px;
+      border-radius: 12px;
+      font-family: 'Courier New', monospace;
+      font-size: 1.2rem;
+      text-align: center;
+      margin: 16px 0;
+      font-weight: 600;
+    }
+    .unit-badge {
+      background: #e1ecf7;
+      border-radius: 30px;
+      padding: 2px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #0b2b4f;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin: 14px 0;
+    }
+    th {
+      background: #e8f0fa;
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 600;
+      color: #0b2b4f;
+    }
+    td, th {
+      border: 1px solid #d9e3ed;
+      padding: 10px 12px;
+    }
+    .example-box {
+      background: #f9fbfe;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-top: 18px;
+      border: 1px solid #dbe7f3;
+    }
+    .example-box .step {
+      margin: 10px 0;
+    }
+    .resistor-diagram {
+      display: flex;
+      justify-content: center;
+      margin: 20px 0;
+    }
+    .conductor-figure {
+      background: #f3f6fb;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+    .inline-icon {
+      font-size: 1.4rem;
+      vertical-align: middle;
+      margin-right: 6px;
+      color: #1f6390;
+    }
+    .flex-row {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .lab-table input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #bdd1e4;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: white;
+    }
+    .lab-table input:focus {
+      outline: 2px solid #1f6390;
+      border-color: transparent;
+    }
+    .calc-result {
+      background: #e8f0fa;
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-weight: 500;
+      margin-top: 16px;
+    }
+    .btn {
+      background: #0b2b4f;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+      font-size: 0.9rem;
+    }
+    .btn:hover {
+      background: #1f6390;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #0b2b4f;
+      color: #0b2b4f;
+    }
+    .btn-outline:hover {
+      background: #e8f0fa;
+    }
+    .quiz-option {
+      display: block;
+      margin: 10px 0;
+    }
+    .quiz-option input {
+      margin-right: 10px;
+    }
+    .feedback {
+      margin-top: 10px;
+      font-weight: 500;
+    }
+    .green {
+      color: #1d7a4c;
+    }
+    .red {
+      color: #b13e3e;
+    }
+    hr {
+      margin: 28px 0;
+      border: none;
+      border-top: 1px solid #d9e3ed;
+    }
+    .footer-note {
+      background: #f0f5fb;
+      padding: 16px 32px;
+      font-size: 0.85rem;
+      color: #4a627a;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    /* responsive */
+    @media (max-width: 900px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+    /* Myanmar text styling */
+    .my-text {
+      font-family: 'Myanmar Text', 'Padauk', 'Segoe UI', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #2a4058;
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <!-- Header -->
+  <div class="header">
+    <div class="title-section">
+      <h1><i class="fas fa-bolt" style="margin-right: 10px;"></i>Electrical Circuit Theory I</h1>
+      <div class="sub">
+        <span class="badge"><i class="far fa-calendar-alt"></i> Week 01 · Lesson 01</span>
+        <span class="badge"><i class="fas fa-language"></i> English + မြန်မာ</span>
+        <span class="badge"><i class="fas fa-flask"></i> Practical Workbook</span>
+      </div>
+    </div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="my">မြန်မာ</button>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="concepts"><i class="fas fa-lightbulb"></i> Concepts</button>
+    <button class="tab-btn" data-tab="formulas"><i class="fas fa-calculator"></i> Formulas & Examples</button>
+    <button class="tab-btn" data-tab="lab"><i class="fas fa-microscope"></i> Lab Workbook</button>
+    <button class="tab-btn" data-tab="quiz"><i class="fas fa-question-circle"></i> Quiz</button>
+    <button class="tab-btn" data-tab="teaching"><i class="fas fa-chalkboard-teacher"></i> Teaching Notes</button>
+  </div>
+
+  <!-- Main content panes -->
+  <div class="content-pane">
+    <!-- ========== CONCEPTS PANE ========== -->
+    <div id="concepts" class="pane active">
+      <div class="grid-2">
+        <div class="card">
+          <h3><i class="fas fa-atom"></i> <span data-i18n="atomic">Atomic Structure</span></h3>
+          <p><span data-i18n="atomic_desc">An atom consists of a nucleus containing protons and neutrons, surrounded by electrons.</span></p>
+          <p class="my-text">အက်တမ်တွင် ပရိုတွန်နှင့် နျူထရွန်ပါသော နျူကလိယပ်စ်ကို အီလက်ထရွန်များက ဝန်းရံထားသည်။</p>
+          <div style="background: #e1ecf7; padding: 12px; border-radius: 14px; margin-top: 16px;">
+            <i class="fas fa-plus-circle" style="color: #b13e3e;"></i> Proton (+) &nbsp;
+            <i class="fas fa-circle" style="color: #5a6e7e;"></i> Neutron (0) &nbsp;
+            <i class="fas fa-minus-circle" style="color: #1f6390;"></i> Electron (–)
+          </div>
+          <p style="margin-top: 16px;"><i class="fas fa-hand-point-right"></i> <strong>Like charges repel; unlike charges attract.</strong><br>
+          <span class="my-text">တူသောလျှပ်စစ်ဓာတ်များ တွန်းကန်သည်။ မတူသောလျှပ်စစ်ဓာတ်များ ဆွဲငင်သည်။</span></p>
+        </div>
+        <div class="card">
+          <h3><i class="fas fa-cubes"></i> <span data-i18n="materials">Electrical Materials</span></h3>
+          <table>
+            <tr><th>Property</th><th>Conductor</th><th>Semiconductor</th><th>Insulator</th></tr>
+            <tr><td>Conductivity</td><td>High</td><td>Variable</td><td>Very low</td></tr>
+            <tr><td>Resistivity</td><td>Low</td><td>Variable</td><td>High</td></tr>
+            <tr><td>Example</td><td>Copper</td><td>Silicon</td><td>Rubber</td></tr>
+          </table>
+          <p class="my-text" style="margin-top: 12px;">လျှပ်ကူးပစ္စည်း (Copper)၊ တစ်ပိုင်းလျှပ်ကူ (Silicon)၊ လျှပ်ကာ (Rubber)</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 24px;">
+        <div class="card">
+          <h3><i class="fas fa-charging-station"></i> <span data-i18n="current">Electric Current</span></h3>
+          <p><strong>Definition:</strong> Rate of charge flow through a cross-section.</p>
+          <div class="formula-box">I = Q / t &nbsp; (1 A = 1 C/s)</div>
+          <p class="my-text">လျှပ်စီးကြောင်းဆိုသည်မှာ လျှပ်စစ်ဓာတ်အား စီးဆင်းမှုနှုန်းဖြစ်သည်။</p>
+          <div class="example-box">
+            <strong>Worked example 02:</strong> 120 C passes in 30 s → I = 120/30 = <strong>4 A</strong>.
+          </div>
+        </div>
+        <div class="card">
+          <h3><i class="fas fa-bolt"></i> <span data-i18n="voltage">Voltage</span></h3>
+          <p><strong>Definition:</strong> Electrical energy transferred per unit charge.</p>
+          <div class="formula-box">V = W / Q &nbsp; (1 V = 1 J/C)</div>
+          <p class="my-text">ဗို့အားဆိုသည်မှာ လျှပ်စစ်စွမ်းအင်ကို ယူနစ်လျှပ်စစ်ဓာတ်ဖြင့် စားခြင်းဖြစ်သည်။</p>
+          <div class="example-box">
+            <strong>Worked example 03:</strong> W = 240 J, Q = 20 C → V = 240/20 = <strong>12 V</strong>.
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 24px;">
+        <div class="card">
+          <h3><i class="fas fa-resistance"></i> <span data-i18n="resistance">Electrical Resistance</span></h3>
+          <p>Opposition to current flow. Depends on material, length, area, temperature.</p>
+          <div class="formula-box">R = ρ · L / A</div>
+          <div class="conductor-figure">
+            <div style="display: flex; justify-content: center; gap: 30px; margin-bottom: 12px;">
+              <div><i class="fas fa-arrows-alt-h"></i> Length (L)</div>
+              <div><i class="fas fa-circle"></i> Area (A)</div>
+              <div><i class="fas fa-tint"></i> Material (ρ)</div>
+            </div>
+            <div style="background: #cdb38c; height: 24px; width: 80%; margin: 0 auto; border-radius: 20px;"></div>
+          </div>
+          <p class="my-text" style="margin-top: 14px;">ခုခံမှုသည် အလျားနှင့် တိုးသည်။ ဖြတ်ပိုင်းဧရိယာနှင့် လျော့သည်။</p>
+        </div>
+        <div class="card">
+          <h3><i class="fas fa-exchange-alt"></i> <span data-i18n="conductance">Conductance & Power</span></h3>
+          <div class="formula-box">G = 1 / R &nbsp; (Siemens, S)</div>
+          <div class="formula-box" style="margin-top: 12px;">P = V·I = I²R = V²/R</div>
+          <p class="my-text">လျှပ်စစ်စွမ်းအား = ဗို့အား × လျှပ်စီး</p>
+          <div class="example-box">
+            <strong>Worked example 05:</strong> 12 V motor, 3 A → P = 12×3 = <strong>36 W</strong>.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== FORMULAS & EXAMPLES PANE ========== -->
+    <div id="formulas" class="pane">
+      <div class="grid-2">
+        <div class="card">
+          <h3><i class="fas fa-superscript"></i> Key Formulas</h3>
+          <table>
+            <tr><th>Quantity</th><th>Formula</th><th>Unit</th></tr>
+            <tr><td>Charge</td><td>Q = n·e</td><td>C</td></tr>
+            <tr><td>Current</td><td>I = Q / t</td><td>A</td></tr>
+            <tr><td>Voltage</td><td>V = W / Q</td><td>V</td></tr>
+            <tr><td>Resistance</td><td>R = ρL / A</td><td>Ω</td></tr>
+            <tr><td>Conductance</td><td>G = 1 / R</td><td>S</td></tr>
+            <tr><td>Power</td><td>P = VI = I²R = V²/R</td><td>W</td></tr>
+            <tr><td>Energy</td><td>E = P·t</td><td>J</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <h3><i class="fas fa-calculator"></i> Worked Example 01 (Charge)</h3>
+          <p><strong>Problem:</strong> 5×10¹⁸ electrons. Find charge.</p>
+          <div class="example-box">
+            <div class="step">Step 1: |Q| = n·e</div>
+            <div class="step">Step 2: |Q| = 5×10¹⁸ × 1.602×10⁻¹⁹</div>
+            <div class="step">Step 3: <strong>|Q| = 0.801 C</strong></div>
+            <div class="step">Signed charge = –0.801 C (electrons negative).</div>
+          </div>
+          <h3 style="margin-top: 24px;"><i class="fas fa-calculator"></i> Worked Example 04 (Conductance)</h3>
+          <p>R = 20 Ω → G = 1/20 = 0.05 S = 50 mS.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 24px;">
+        <h3><i class="fas fa-ruler-combined"></i> Conductor Resistance Calculation</h3>
+        <div class="flex-row">
+          <div><strong>Material:</strong> Copper (ρ = 1.68×10⁻⁸ Ω·m)</div>
+          <div><strong>Length:</strong> 100 m</div>
+          <div><strong>Area:</strong> 2.5 mm² = 2.5×10⁻⁶ m²</div>
+        </div>
+        <div class="formula-box">R = (1.68×10⁻⁸ × 100) / (2.5×10⁻⁶) = <strong>0.672 Ω</strong></div>
+        <p class="my-text">အထက်ပါတွက်ချက်မှုသည် ကြေးနီလျှပ်ကူးပစ္စည်းအတွက် ခုခံမှုကို ပြသသည်။</p>
+      </div>
+    </div>
+
+    <!-- ========== LAB WORKBOOK PANE ========== -->
+    <div id="lab" class="pane">
+      <div class="card">
+        <h3><i class="fas fa-flask"></i> Week 01 Practical Workbook — Ohm's Law Lab</h3>
+        <p>Enter measured current (mA) in the table below. Expected current and error % will auto-calculate.</p>
+        <table class="lab-table" id="labTable">
+          <thead>
+            <tr><th>Voltage V</th><th>Resistance Ω</th><th>Expected mA</th><th>Measured mA</th><th>Error %</th><th>Power W</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>300</td><td>3.333</td><td><input type="number" step="0.01" data-row="0" placeholder="mA"></td><td class="error-cell">—</td><td>0.00333</td></tr>
+            <tr><td>2</td><td>300</td><td>6.667</td><td><input type="number" step="0.01" data-row="1" placeholder="mA"></td><td class="error-cell">—</td><td>0.01333</td></tr>
+            <tr><td>3</td><td>300</td><td>10.000</td><td><input type="number" step="0.01" data-row="2" placeholder="mA"></td><td class="error-cell">—</td><td>0.03000</td></tr>
+            <tr><td>4</td><td>300</td><td>13.333</td><td><input type="number" step="0.01" data-row="3" placeholder="mA"></td><td class="error-cell">—</td><td>0.05333</td></tr>
+            <tr><td>5</td><td>300</td><td>16.667</td><td><input type="number" step="0.01" data-row="4" placeholder="mA"></td><td class="error-cell">—</td><td>0.08333</td></tr>
+            <tr><td>6</td><td>300</td><td>20.000</td><td><input type="number" step="0.01" data-row="5" placeholder="mA"></td><td class="error-cell">—</td><td>0.12000</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top: 16px;">
+          <button class="btn" id="calcLabBtn"><i class="fas fa-sync-alt"></i> Calculate Error %</button>
+          <span id="labFeedback" style="margin-left: 16px;"></span>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 24px;">
+        <h3><i class="fas fa-pen"></i> Exercises</h3>
+        <table>
+          <tr><th>Question</th><th>Your answer</th><th>Check</th></tr>
+          <tr><td>25 mA to A</td><td><input type="text" id="ex1" placeholder="e.g. 0.025"></td><td><button class="btn-outline btn" onclick="checkExercise(1)">Check</button></td></tr>
+          <tr><td>4 V / 200 Ω</td><td><input type="text" id="ex2" placeholder="A"></td><td><button class="btn-outline btn" onclick="checkExercise(2)">Check</button></td></tr>
+          <tr><td>Power at 4 V and 20 mA</td><td><input type="text" id="ex3" placeholder="W"></td><td><button class="btn-outline btn" onclick="checkExercise(3)">Check</button></td></tr>
+          <tr><td>Energy for 30 s</td><td><input type="text" id="ex4" placeholder="J"></td><td><button class="btn-outline btn" onclick="checkExercise(4)">Check</button></td></tr>
+        </table>
+        <div id="exerciseFeedback" class="feedback"></div>
+      </div>
+    </div>
+
+    <!-- ========== QUIZ PANE ========== -->
+    <div id="quiz" class="pane">
+      <div class="card">
+        <h3><i class="fas fa-question-circle"></i> Quick Quiz</h3>
+        <div id="quizContainer">
+          <div class="quiz-question" data-q="0">
+            <p><strong>1. What is the unit of electric charge?</strong></p>
+            <label class="quiz-option"><input type="radio" name="q0" value="A"> Ampere</label>
+            <label class="quiz-option"><input type="radio" name="q0" value="B"> Coulomb</label>
+            <label class="quiz-option"><input type="radio" name="q0" value="C"> Volt</label>
+            <label class="quiz-option"><input type="radio" name="q0" value="D"> Ohm</label>
+          </div>
+          <div class="quiz-question" data-q="1">
+            <p><strong>2. R = 100 Ω, V = 10 V. What is the current?</strong></p>
+            <label class="quiz-option"><input type="radio" name="q1" value="A"> 0.1 A</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="B"> 1 A</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="C"> 10 A</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="D"> 0.01 A</label>
+          </div>
+          <div class="quiz-question" data-q="2">
+            <p><strong>3. Which material is a semiconductor?</strong></p>
+            <label class="quiz-option"><input type="radio" name="q2" value="A"> Copper</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="B"> Rubber</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="C"> Silicon</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="D"> Aluminium</label>
+          </div>
+          <div class="quiz-question" data-q="3">
+            <p><strong>4. Power formula for an ideal resistor is:</strong></p>
+            <label class="quiz-option"><input type="radio" name="q3" value="A"> P = V/I</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="B"> P = I²R</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="C"> P = Q/t</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="D"> P = WQ</label>
+          </div>
+        </div>
+        <button class="btn" id="submitQuiz"><i class="fas fa-check-circle"></i> Submit Quiz</button>
+        <div id="quizFeedback" class="feedback" style="margin-top: 16px;"></div>
+      </div>
+    </div>
+
+    <!-- ========== TEACHING NOTES PANE ========== -->
+    <div id="teaching" class="pane">
+      <div class="card">
+        <h3><i class="fas fa-chalkboard-teacher"></i> Lecturer Teaching Notes</h3>
+        <ul style="margin-left: 20px; line-height: 1.8;">
+          <li><strong>Week 01 Focus:</strong> Electrical quantities, atomic structure, materials, current, voltage, resistance, conductance, power.</li>
+          <li><strong>Bilingual delivery:</strong> Use English for formulas and technical terms; Myanmar for conceptual explanations.</li>
+          <li><strong>Lab connection:</strong> The practical workbook (Ohm's Law) reinforces V = IR and power calculations.</li>
+          <li><strong>Common misconceptions:</strong> Students often confuse charge (C) with current (A); voltage (V) with energy (J).</li>
+          <li><strong>Assessment:</strong> Use the quiz and exercise checker for formative assessment.</li>
+          <li><strong>Next week:</strong> Circuit elements & electrical sources (Week 02).</li>
+        </ul>
+        <hr>
+        <p class="my-text"><strong>ဆရာမှတ်ချက်:</strong> လျှပ်စစ်ပမာဏများနှင့် အခြေခံသဘောတရားများကို နားလည်စေရန် နေ့စဉ်ဘဝမှ ဥပမာများဖြင့် ရှင်းပြပါ။</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-note">
+    <span><i class="far fa-copyright"></i> Electrical Power Engineering · Year 2 · Week 01</span>
+    <span><i class="fas fa-code"></i> Interactive Class Teaching Page</span>
+  </div>
+</div>
+
+<script>
+  // Tab switching
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panes = document.querySelectorAll('.pane');
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tabId = btn.dataset.tab;
+      tabs.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      panes.forEach(p => p.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+    });
+  });
+
+  // Language toggle (simple demo: toggles English/Myanmar emphasis)
+  const langBtns = document.querySelectorAll('.lang-btn');
+  let currentLang = 'en';
+  langBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      langBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentLang = btn.dataset.lang;
+      // Toggle visibility of .my-text based on language (optional)
+      document.querySelectorAll('.my-text').forEach(el => {
+        el.style.display = currentLang === 'my' ? 'block' : 'none';
+      });
+      // For English, we keep English visible always; if Myanmar chosen, English still visible but Myanmar emphasized.
+      // Reverse: if EN, hide Myanmar text? Let's keep both for bilingual experience.
+      if (currentLang === 'en') {
+        document.querySelectorAll('.my-text').forEach(el => el.style.display = 'block');
+      } else {
+        document.querySelectorAll('.my-text').forEach(el => el.style.display = 'block');
+      }
+    });
+  });
+
+  // Lab workbook error calculation
+  document.getElementById('calcLabBtn').addEventListener('click', () => {
+    const inputs = document.querySelectorAll('#labTable input');
+    let allFilled = true;
+    inputs.forEach(inp => {
+      if (inp.value.trim() === '') allFilled = false;
+    });
+    if (!allFilled) {
+      document.getElementById('labFeedback').innerHTML = '<span class="red">Please fill all measured mA values.</span>';
+      return;
+    }
+    const rows = document.querySelectorAll('#labTable tbody tr');
+    rows.forEach((row, idx) => {
+      const measured = parseFloat(row.querySelector('input').value);
+      const expected = parseFloat(row.cells[2].innerText);
+      const errorCell = row.querySelector('.error-cell');
+      if (!isNaN(measured) && !isNaN(expected) && expected !== 0) {
+        const error = Math.abs(measured - expected) / expected * 100;
+        errorCell.innerText = error.toFixed(2) + '%';
+      } else {
+        errorCell.innerText = '—';
+      }
+    });
+    document.getElementById('labFeedback').innerHTML = '<span class="green">Error % calculated.</span>';
+  });
+
+  // Exercise checker
+  const answers = {1: '0.025', 2: '0.02', 3: '0.08', 4: '2.4'};
+  function checkExercise(num) {
+    const input = document.getElementById('ex' + num);
+    const val = input.value.trim();
+    const correct = answers[num];
+    const feedback = document.getElementById('exerciseFeedback');
+    if (val === correct) {
+      feedback.innerHTML = `<span class="green">Exercise ${num}: Correct! (${correct})</span>`;
+    } else {
+      feedback.innerHTML = `<span class="red">Exercise ${num}: Try again. Hint: check units.</span>`;
+    }
+  }
+
+  // Quiz submission
+  document.getElementById('submitQuiz').addEventListener('click', () => {
+    const answersKey = {0: 'B', 1: 'A', 2: 'C', 3: 'B'};
+    let score = 0;
+    for (let i = 0; i < 4; i++) {
+      const selected = document.querySelector(`input[name="q${i}"]:checked`);
+      if (selected && selected.value === answersKey[i]) score++;
+    }
+    const feedback = document.getElementById('quizFeedback');
+    feedback.innerHTML = `<span class="${score === 4 ? 'green' : 'red'}">You scored ${score}/4. ${score === 4 ? 'Excellent!' : 'Review the concepts.'}</span>`;
+  });
+
+  // Initialize Myanmar text visibility
+  document.querySelectorAll('.my-text').forEach(el => el.style.display = 'block');
+</script>
+</body>
+</html>
